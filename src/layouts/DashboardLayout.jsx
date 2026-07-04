@@ -9,6 +9,7 @@ import { Navbar, Container, Nav } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import { MENU_BY_ROLE } from '../utils/menuConfig';
 import { confirmarAccion } from '../utils/alerts';
+import logoSportclub from '../assets/logo-sportclub.png';
 
 const ICONO_ROL = { admin: '👑', coach: '🏋️', user: '📱' };
 
@@ -28,7 +29,9 @@ export default function DashboardLayout() {
     <div className="app-shell" data-role={usuario.role}>
       <Navbar expand="lg" variant="dark" className="app-navbar" sticky="top">
         <Container fluid>
-          <Navbar.Brand>SPORTCLUB</Navbar.Brand>
+          <Navbar.Brand className="d-flex align-items-center gap-2">
+            <img src={logoSportclub} alt="SportClub" style={{ height: 32 }} />
+          </Navbar.Brand>
           <div className="d-flex align-items-center gap-2 ms-auto">
             <span className="navbar-user-chip">
               {ICONO_ROL[usuario.role]} {usuario.full_name}
