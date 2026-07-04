@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Form, Alert } from 'react-bootstrap';
 import { authService } from '../../api/authService';
 import { toastExito } from '../../utils/alerts';
+import logoSportclub from '../../assets/logo-sportclub.png';
 
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REGEX_PASS = /(?=.*[a-zA-Z])(?=.*\d)/;
@@ -75,7 +76,7 @@ export default function Register() {
         <Link to="/login" className="auth-back-link">← Volver al login</Link>
 
         <div className="text-center mb-4">
-          <div className="auth-logo-glow">SPORTCLUB</div>
+          <img src={logoSportclub} alt="SportClub" className="auth-logo-img" />
           <h2 className="auth-welcome">Crear cuenta</h2>
           <p className="auth-subtitle">Comienza tu transformación hoy mismo</p>
         </div>
