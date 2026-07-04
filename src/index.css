@@ -164,7 +164,14 @@ a {
   box-shadow: none;
 }
 .app-main .table thead {
-  background: var(--brand-purple);
+  background: var(--brand-card);
+}
+.app-main .table thead th {
+  color: var(--text-on-dark-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--border-soft);
 }
 .app-main .table tbody tr:hover > * {
   background: rgba(255, 255, 255, 0.04);
@@ -185,29 +192,31 @@ a {
 
 .stat-card {
   border: none;
-  border-radius: 16px;
-  color: #fff;
-  background: linear-gradient(135deg, var(--role-color, var(--brand-purple)), var(--brand-purple));
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-top: 4px solid var(--role-color, var(--brand-gold));
+  border-radius: 10px;
+  color: var(--text-on-dark);
+  background: var(--brand-card);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .stat-card .stat-label {
   font-size: 0.68rem;
   letter-spacing: 1px;
   font-weight: 700;
-  opacity: 0.85;
-  margin-bottom: 0.35rem;
+  color: var(--text-on-dark-muted);
+  margin-bottom: 0.5rem;
 }
 
 .stat-card .stat-value {
   font-family: var(--font-display);
   font-size: 2.2rem;
   font-weight: 700;
+  color: var(--role-color, var(--brand-gold));
 }
 
 .stat-card .stat-sub {
   font-size: 0.78rem;
-  opacity: 0.85;
+  color: var(--text-on-dark-muted);
 }
 
 /* ===== Páginas públicas (login / registro) ===== */
