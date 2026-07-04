@@ -5,6 +5,7 @@ import { Form, Button, Alert } from 'react-bootstrap';
 import { useAuth } from '../../context/AuthContext';
 import { ROUTE_BY_ROLE } from '../../utils/roles';
 import { toastExito, toastError } from '../../utils/alerts';
+import logoSportclub from '../../assets/logo-sportclub.png';
 
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -66,7 +67,7 @@ export default function Login() {
         <Link to="/" className="auth-back-link">← Volver al inicio</Link>
 
         <div className="text-center mb-4">
-          <div className="auth-logo-glow">SPORTCLUB</div>
+          <img src={logoSportclub} alt="SportClub" className="auth-logo-img" />
           <h2 className="auth-welcome">¡Bienvenido de vuelta!</h2>
           <p className="auth-subtitle">Tu mejor versión comienza hoy</p>
         </div>
