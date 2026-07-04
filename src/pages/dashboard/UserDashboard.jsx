@@ -7,16 +7,18 @@ import { reservationsService } from '../../api/reservationsService';
 import PageLoader from '../../components/PageLoader';
 import { toastError } from '../../utils/alerts';
 
+const DATA_VACIO = { clasesDisponibles: 0, misReservas: 0, reservasActivas: 0 };
+
 export default function UserDashboard() {
   const { usuario } = useAuth();
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(DATA_VACIO);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function cargar() {
       try {
         const [dash, misReservas] = await Promise.all([
-          memberService.dashboard(),
+          memberService.dashboard().catch(() => ({ data: {} })),
           reservationsService.myReservations().catch(() => ({ data: [] })),
         ]);
         const info = dash.data || dash || {};

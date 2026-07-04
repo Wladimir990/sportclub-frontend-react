@@ -9,18 +9,27 @@ import { reservationsService } from '../../api/reservationsService';
 import PageLoader from '../../components/PageLoader';
 import { toastError } from '../../utils/alerts';
 
+const STATS_VACIO = {
+  totalUsuarios: 0,
+  totalCoaches: 0,
+  totalAdmins: 0,
+  totalDeportes: 0,
+  totalSalas: 0,
+  totalReservas: 0,
+};
+
 export default function AdminDashboard() {
   const { usuario } = useAuth();
-  const [stats, setStats] = useState(null);
+  const [stats, setStats] = useState(STATS_VACIO);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function cargar() {
       try {
         const [users, sports, rooms, reservas] = await Promise.all([
-          usersService.getAll(),
-          sportsService.getAll(),
-          roomsService.getAll(),
+          usersService.getAll().catch(() => ({ data: [] })),
+          sportsService.getAll().catch(() => ({ data: [] })),
+          roomsService.getAll().catch(() => ({ data: [] })),
           reservationsService.getAll().catch(() => ({ data: [] })),
         ]);
         const listaUsuarios = users.data || users || [];
@@ -33,7 +42,10 @@ export default function AdminDashboard() {
           totalReservas: (reservas.data || reservas || []).length,
         });
       } catch (err) {
-        toastError(err.message || 'No se pudieron cargar las estadísticas.');
+        // Con los .catch() individuales de arriba esto ya casi no debería
+        // ocurrir, pero se deja como red de seguridad: nunca se deja
+        // "stats" en null, así la página nunca se cae en blanco.
+        toastError(err.message || 'No se pudieron cargar algunas estadísticas.');
       } finally {
         setLoading(false);
       }

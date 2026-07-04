@@ -6,9 +6,11 @@ import { coachService } from '../../api/coachService';
 import PageLoader from '../../components/PageLoader';
 import { toastError } from '../../utils/alerts';
 
+const DATA_VACIO = { clases: 0, horarios: 0, salas: 0 };
+
 export default function CoachDashboard() {
   const { usuario } = useAuth();
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(DATA_VACIO);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
