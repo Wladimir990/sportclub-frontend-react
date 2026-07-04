@@ -7,7 +7,7 @@ import { Table } from 'react-bootstrap';
 export default function DataTable({ columns, rows, actions, loading, emptyText = 'Sin registros.' }) {
   return (
     <div className="table-responsive">
-      <Table hover className="align-middle bg-white shadow-sm rounded overflow-hidden">
+      <Table hover className="align-middle shadow-sm rounded overflow-hidden">
         <thead>
           <tr>
             {columns.map((col) => (

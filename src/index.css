@@ -19,8 +19,8 @@
   --coach-color: #10b981;
   --admin-color: #ef4444;
 
-  --bg-app: #f4f3fa;
-  --border-soft: #e3e0ec;
+  --bg-app: #0d0b1a;
+  --border-soft: rgba(255, 255, 255, 0.08);
 
   --font-display: 'Barlow Condensed', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -34,7 +34,7 @@ body {
   margin: 0;
   font-family: var(--font-body);
   background: var(--bg-app);
-  color: var(--text-primary);
+  color: var(--text-on-dark);
 }
 
 h1, h2, h3, h4, h5 {
@@ -46,7 +46,7 @@ a {
   text-decoration: none;
 }
 
-.text-brand-purple { color: var(--brand-purple); }
+.text-brand-purple { color: var(--brand-gold); }
 .bg-brand-purple { background-color: var(--brand-purple) !important; }
 
 /* ===== Layout general de la app autenticada ===== */
@@ -139,7 +139,44 @@ a {
   flex: 1;
   padding: 1.75rem;
   overflow-x: auto;
+  color: var(--text-on-dark);
 }
+
+.app-main .text-secondary {
+  color: var(--text-on-dark-muted) !important;
+}
+
+.app-main .card:not(.stat-card) {
+  background: var(--brand-card);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-soft);
+}
+
+.app-main .table {
+  color: var(--text-on-dark) !important;
+  background: var(--brand-card);
+  margin-bottom: 0;
+}
+.app-main .table > :not(caption) > * > * {
+  background: transparent;
+  color: var(--text-on-dark);
+  border-color: var(--border-soft);
+  box-shadow: none;
+}
+.app-main .table thead {
+  background: var(--brand-purple);
+}
+.app-main .table tbody tr:hover > * {
+  background: rgba(255, 255, 255, 0.04);
+}
+.app-main .table-responsive {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.app-main dl dt { color: var(--text-on-dark-muted); }
+.app-main dl dd { color: var(--text-on-dark); }
 
 /* Diferenciación de color por rol (data-role en el layout) */
 [data-role='admin'] { --role-color: var(--admin-color); }
