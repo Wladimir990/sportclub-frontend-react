@@ -46,7 +46,7 @@ a {
   text-decoration: none;
 }
 
-.text-brand-purple { color: var(--brand-gold); }
+.text-brand-purple { color: var(--text-on-dark); }
 .bg-brand-purple { background-color: var(--brand-purple) !important; }
 
 /* ===== Layout general de la app autenticada ===== */
@@ -130,9 +130,11 @@ a {
 }
 
 .app-sidebar .nav-link.active {
-  background: var(--role-color, var(--brand-gold));
-  color: #0b0713;
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
   font-weight: 700;
+  border-left: 3px solid var(--role-color, var(--admin-color));
+  padding-left: calc(0.9rem - 3px);
 }
 
 .app-main {
