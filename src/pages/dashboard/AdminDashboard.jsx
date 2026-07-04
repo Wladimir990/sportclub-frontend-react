@@ -44,25 +44,26 @@ export default function AdminDashboard() {
   if (loading) return <PageLoader />;
 
   const tarjetas = [
-    { label: 'Usuarios totales', valor: stats.totalUsuarios },
-    { label: 'Coaches', valor: stats.totalCoaches },
-    { label: 'Administradores', valor: stats.totalAdmins },
-    { label: 'Deportes', valor: stats.totalDeportes },
-    { label: 'Salas', valor: stats.totalSalas },
-    { label: 'Reservas totales', valor: stats.totalReservas },
+    { label: 'USUARIOS TOTALES', valor: stats.totalUsuarios, sub: 'Socios y cuentas activas' },
+    { label: 'CUERPO TÉCNICO (COACHES)', valor: stats.totalCoaches, sub: 'Profesionales registrados' },
+    { label: 'ADMINISTRADORES', valor: stats.totalAdmins, sub: 'Accesos de TI y gestión' },
+    { label: 'DEPORTES ACTIVOS', valor: stats.totalDeportes, sub: 'Disciplinas disponibles' },
+    { label: 'SALAS DISPONIBLES', valor: stats.totalSalas, sub: 'Espacios habilitados' },
+    { label: 'RESERVAS TOTALES', valor: stats.totalReservas, sub: 'Historial completo' },
   ];
 
   return (
     <div>
-      <h3 className="text-brand-purple mb-1">Panel de Administración</h3>
-      <p className="text-secondary">Bienvenido, {usuario.full_name}. Aquí tienes un resumen general del club.</p>
+      <h3 className="text-brand-purple mb-1">👑 Panel de Control Administrativo</h3>
+      <p className="text-secondary">Métricas globales y administración general de cuentas de SportClub.</p>
 
       <Row className="g-3 mt-2">
         {tarjetas.map((t) => (
           <Col key={t.label} md={4} lg={2}>
             <Card className="stat-card p-3 h-100">
+              <div className="stat-label">{t.label}</div>
               <div className="stat-value">{t.valor}</div>
-              <div>{t.label}</div>
+              <div className="stat-sub">{t.sub}</div>
             </Card>
           </Col>
         ))}

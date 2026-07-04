@@ -117,9 +117,9 @@ export default function UsersPage() {
   return (
     <div>
       <PageHeader
-        title="Gestión de Usuarios"
-        subtitle="Crea, edita y elimina usuarios del sistema (admin, coach, user)."
-        actionLabel="Nuevo usuario"
+        title="👥 Gestión de Usuarios"
+        subtitle="Administra los usuarios del sistema: crea, edita y elimina cuentas de socios, coaches y administradores."
+        actionLabel="Nuevo Usuario"
         onAction={abrirCrear}
       />
 

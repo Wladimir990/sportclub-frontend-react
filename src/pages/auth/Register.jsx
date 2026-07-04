@@ -1,7 +1,7 @@
 // src/pages/auth/Register.jsx
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Card, Form, Button, Alert } from 'react-bootstrap';
+import { Form, Alert } from 'react-bootstrap';
 import { authService } from '../../api/authService';
 import { toastExito } from '../../utils/alerts';
 
@@ -71,80 +71,89 @@ export default function Register() {
 
   return (
     <div className="auth-page">
-      <Card className="auth-card p-4">
-        <Card.Body>
-          <div className="text-center mb-4">
-            <div className="brand-title">Crear cuenta</div>
-            <p className="text-secondary mb-0">Únete a SportClub</p>
-          </div>
+      <div className="auth-card-dark">
+        <Link to="/login" className="auth-back-link">← Volver al login</Link>
 
-          {errorGeneral && <Alert variant="danger">{errorGeneral}</Alert>}
+        <div className="text-center mb-4">
+          <div className="auth-logo-glow">SPORTCLUB</div>
+          <h2 className="auth-welcome">Crear cuenta</h2>
+          <p className="auth-subtitle">Comienza tu transformación hoy mismo</p>
+        </div>
 
-          <Form onSubmit={handleSubmit} noValidate>
-            <Form.Group className="mb-3">
-              <Form.Label>Nombre completo</Form.Label>
-              <Form.Control
-                value={form.full_name}
-                onChange={(e) => set('full_name', e.target.value)}
-                isInvalid={!!errores.full_name}
-              />
-              <Form.Control.Feedback type="invalid">{errores.full_name}</Form.Control.Feedback>
-            </Form.Group>
+        {errorGeneral && <Alert variant="danger">{errorGeneral}</Alert>}
 
-            <Form.Group className="mb-3">
-              <Form.Label>Correo electrónico</Form.Label>
-              <Form.Control
-                type="email"
-                value={form.email}
-                onChange={(e) => set('email', e.target.value)}
-                isInvalid={!!errores.email}
-              />
-              <Form.Control.Feedback type="invalid">{errores.email}</Form.Control.Feedback>
-            </Form.Group>
+        <Form onSubmit={handleSubmit} noValidate>
+          <Form.Group className="mb-3">
+            <Form.Label className="auth-label">Nombre completo</Form.Label>
+            <Form.Control
+              className="auth-input"
+              placeholder="Ej: Javier Ahumada Pérez"
+              value={form.full_name}
+              onChange={(e) => set('full_name', e.target.value)}
+              isInvalid={!!errores.full_name}
+            />
+            <Form.Control.Feedback type="invalid">{errores.full_name}</Form.Control.Feedback>
+          </Form.Group>
 
-            <Form.Group className="mb-3">
-              <Form.Label>Fecha de nacimiento (opcional)</Form.Label>
-              <Form.Control
-                type="date"
-                value={form.birth_date}
-                onChange={(e) => set('birth_date', e.target.value)}
-              />
-            </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label className="auth-label">Correo electrónico</Form.Label>
+            <Form.Control
+              className="auth-input"
+              type="email"
+              placeholder="ejemplo@sportclub.cl"
+              value={form.email}
+              onChange={(e) => set('email', e.target.value)}
+              isInvalid={!!errores.email}
+            />
+            <Form.Control.Feedback type="invalid">{errores.email}</Form.Control.Feedback>
+          </Form.Group>
 
-            <Form.Group className="mb-3">
-              <Form.Label>Contraseña</Form.Label>
-              <Form.Control
-                type="password"
-                value={form.password}
-                onChange={(e) => set('password', e.target.value)}
-                isInvalid={!!errores.password}
-              />
-              <Form.Text muted>Mínimo 8 caracteres, con letras y números.</Form.Text>
-              <Form.Control.Feedback type="invalid">{errores.password}</Form.Control.Feedback>
-            </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label className="auth-label">Fecha de nacimiento (opcional)</Form.Label>
+            <Form.Control
+              className="auth-input"
+              type="date"
+              value={form.birth_date}
+              onChange={(e) => set('birth_date', e.target.value)}
+            />
+          </Form.Group>
 
-            <Form.Group className="mb-4">
-              <Form.Label>Confirmar contraseña</Form.Label>
-              <Form.Control
-                type="password"
-                value={form.confirm}
-                onChange={(e) => set('confirm', e.target.value)}
-                isInvalid={!!errores.confirm}
-              />
-              <Form.Control.Feedback type="invalid">{errores.confirm}</Form.Control.Feedback>
-            </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label className="auth-label">Contraseña</Form.Label>
+            <Form.Control
+              className="auth-input"
+              type="password"
+              placeholder="Mínimo 8 caracteres, letras y números"
+              value={form.password}
+              onChange={(e) => set('password', e.target.value)}
+              isInvalid={!!errores.password}
+            />
+            <Form.Control.Feedback type="invalid">{errores.password}</Form.Control.Feedback>
+          </Form.Group>
 
-            <Button type="submit" className="btn-brand w-100" disabled={cargando}>
-              {cargando ? 'Creando cuenta...' : 'Crear cuenta'}
-            </Button>
-          </Form>
+          <Form.Group className="mb-4">
+            <Form.Label className="auth-label">Confirmar contraseña</Form.Label>
+            <Form.Control
+              className="auth-input"
+              type="password"
+              placeholder="Repite tu contraseña"
+              value={form.confirm}
+              onChange={(e) => set('confirm', e.target.value)}
+              isInvalid={!!errores.confirm}
+            />
+            <Form.Control.Feedback type="invalid">{errores.confirm}</Form.Control.Feedback>
+          </Form.Group>
 
-          <div className="text-center mt-3">
-            <span className="text-secondary">¿Ya tienes cuenta? </span>
-            <Link to="/login">Inicia sesión</Link>
-          </div>
-        </Card.Body>
-      </Card>
+          <button type="submit" className="auth-submit-btn w-100" disabled={cargando}>
+            {cargando ? 'Creando cuenta...' : 'CREAR MI CUENTA →'}
+          </button>
+        </Form>
+
+        <div className="text-center mt-3">
+          <span className="auth-subtitle">¿Ya tienes una cuenta? </span>
+          <Link to="/login" className="auth-forgot-link">Iniciar sesión</Link>
+        </div>
+      </div>
     </div>
   );
 }
