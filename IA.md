@@ -1,13 +1,16 @@
 # Uso de Inteligencia Artificial — Evaluación Sumativa 3
 
+**Estudiante:** Saud Wladimir Cofré Encina
+**Modalidad:** Trabajo individual
+
 Se permitió el uso de herramientas de IA como apoyo al desarrollo, según lo
 indicado en la pauta de la evaluación. A continuación se documenta el
 proceso, tal como se hizo en la Evaluación 2.
 
-Este proyecto se presenta en **modalidad de equipo (2 integrantes)**. La
-división de los 10 flujos entre ambos integrantes, junto con el flujo de
-trabajo en Git recomendado y una guía técnica para que cada uno defienda
-su parte, está documentada en `DISTRIBUCION_EQUIPO.md`.
+Este proyecto se presenta en **modalidad individual**, por lo que implementé
+los 10 flujos disponibles (los 4 de Administración, los 2 de Coach, los 3
+de Usuario y Mi Perfil), tal como exige la pauta para quienes trabajan
+solos.
 
 ## Proceso de trabajo con IA
 

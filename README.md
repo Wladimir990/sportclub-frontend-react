@@ -1,10 +1,13 @@
 # SportClub — Frontend React (Evaluación Sumativa 3)
 
+**Estudiante:** Saud Wladimir Cofré Encina
+**Modalidad:** Trabajo individual
+
 SPA desarrollada en **React** que consume la API REST del backend
 `Backend-ClubDeportivo` (Node.js + Express + Sequelize + SQLite/MySQL, JWT).
 Continúa el proyecto de la Evaluación 2 (que estaba en HTML/CSS/JS puro),
-ahora migrado completamente a React con las 10 flujos individuales exigidos
-por la rúbrica de la Evaluación 3.
+ahora migrado completamente a React con los **10 flujos** exigidos por la
+rúbrica de la Evaluación 3 para estudiantes que trabajan de forma individual.
 
 ## Stack utilizado
 
@@ -74,32 +77,25 @@ src/
   según `usuario.role`, tanto en login como al intentar acceder a una ruta
   que no corresponde.
 
-## Los 10 flujos individuales
+## Los 10 flujos (implementados por Saud Wladimir Cofré Encina)
 
-| # | Flujo | Rol | Página | Responsable |
-|---|-------|-----|--------|-------------|
-| 1 | Gestión de Salas | Admin | `pages/admin/RoomsPage.jsx` | Persona A |
-| 2 | Gestión de Asignaciones (Deporte+Sala+Coach) | Admin | `pages/admin/AssignmentsPage.jsx` | Persona B |
-| 3 | Gestión de Horarios | Admin | `pages/admin/SchedulesPage.jsx` | Persona B |
-| 4 | Gestión de Deportes | Admin | `pages/admin/SportsPage.jsx` | Persona A |
-| 5 | Mis Clases | Coach | `pages/coach/MyClassesPage.jsx` | Persona A |
-| 6 | Mi Horario | Coach | `pages/coach/MySchedulePage.jsx` | Persona A |
-| 7 | Clases Disponibles | Usuario | `pages/user/AvailableClassesPage.jsx` | Persona B |
-| 8 | Crear Reserva | Usuario | botón "Reservar" dentro de `AvailableClassesPage.jsx` | Persona B |
-| 9 | Mis Reservas / Cancelar Reserva | Usuario | `pages/user/MyReservationsPage.jsx` | Persona B |
-| 10 | Mi Perfil | Todos los roles | `pages/profile/ProfilePage.jsx` | Persona A |
+| # | Flujo | Rol | Página |
+|---|-------|-----|--------|
+| 1 | Gestión de Salas | Admin | `pages/admin/RoomsPage.jsx` |
+| 2 | Gestión de Asignaciones (Deporte+Sala+Coach) | Admin | `pages/admin/AssignmentsPage.jsx` |
+| 3 | Gestión de Horarios | Admin | `pages/admin/SchedulesPage.jsx` |
+| 4 | Gestión de Deportes | Admin | `pages/admin/SportsPage.jsx` |
+| 5 | Mis Clases | Coach | `pages/coach/MyClassesPage.jsx` |
+| 6 | Mi Horario | Coach | `pages/coach/MySchedulePage.jsx` |
+| 7 | Clases Disponibles | Usuario | `pages/user/AvailableClassesPage.jsx` |
+| 8 | Crear Reserva | Usuario | botón "Reservar" dentro de `AvailableClassesPage.jsx` |
+| 9 | Mis Reservas / Cancelar Reserva | Usuario | `pages/user/MyReservationsPage.jsx` |
+| 10 | Mi Perfil | Todos los roles | `pages/profile/ProfilePage.jsx` |
 
-> Reemplaza "Persona A" / "Persona B" por los nombres reales de cada
-> integrante antes de entregar (lo pide la pauta: "Distribución de los
-> flujos desarrollados por cada integrante"). La división completa —
-> incluyendo el porqué de cada archivo asignado — está en
-> `DISTRIBUCION_EQUIPO.md`.
-
-Los 10 flujos ya están implementados y funcionales en este repositorio.
-El trabajo en equipo consiste en que cada integrante estudie, pruebe y
-esté en condiciones de defender técnicamente los 5 flujos que le
-corresponden (el docente puede preguntar sobre cualquiera de ellos
-durante la revisión funcional).
+Al trabajar de forma individual, la pauta exige implementar los 10 flujos
+disponibles (no 5 como en modalidad de equipo). Los 10 están implementados
+y funcionales en este repositorio, y debo estar en condiciones de
+defender técnicamente cualquiera de ellos durante la revisión funcional.
 
 ## Usuarios de prueba (entregados por el backend)
 
